@@ -26,6 +26,13 @@ updates address the open development dependency alerts without changing the
 probe's direct package pins. Both complete locked npm audits reported zero
 findings at the time of the refresh.
 
+The same fresh RustSec gate found three `serde_json` advisories and a `url`
+advisory, plus yanked Serde and `pin-project-lite` releases. The lockfile now
+resolves `serde_json` 1.0.157, `url` 2.5.9, Serde 1.0.230, and
+`pin-project-lite` 0.2.19. A local audit against the 2026-12-12 advisory
+database reports zero vulnerabilities and denied warnings; CI reruns it with
+fresh data.
+
 The CLI Inspector pin is also updated to 2.11.0, whose declared client dependency is 2.3.1, replacing 2.5.0’s 2.0.0 pin. Probe invocations disable npm install scripts and use only the prebuilt stdio CLI. Historical Inspector 2.5.0 behavior is retained only as historical evidence, not the current tested pin.
 
 ## TLS advisory correction and full-lock gate — 2026-10-22
