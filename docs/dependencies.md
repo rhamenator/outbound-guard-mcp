@@ -20,6 +20,12 @@ After the bounded HTTP/1 transport migration, the Linux target inventory contain
 
 Development client probes retain SDK 1.32.1 for legacy compatibility and pin `@modelcontextprotocol/client` 2.3.1 for modern requests. Dependency review rejected the initial 2.0.0 development pin because of [OAuth issuer binding](https://github.com/advisories/GHSA-6qxp-vccf-f47h) and [cross-origin HTTP redirects](https://github.com/advisories/GHSA-6prh-2h8m-c8cw) advisories. The stdio-only probe does not use those affected HTTP/OAuth paths, but the pin was updated without a gate exemption. `npm audit --audit-level=low` reports zero vulnerabilities for the locked development graph after the update. These JavaScript packages do not enter the Rust server or its runtime inventory.
 
+On 2026-12-12, the Inspector and SDK probe lockfiles were refreshed to resolve
+`cross-spawn` 7.1.2; the Inspector probe also resolves `ws` 8.23.2. These
+updates address the open development dependency alerts without changing the
+probe's direct package pins. Both complete locked npm audits reported zero
+findings at the time of the refresh.
+
 The CLI Inspector pin is also updated to 2.11.0, whose declared client dependency is 2.3.1, replacing 2.5.0’s 2.0.0 pin. Probe invocations disable npm install scripts and use only the prebuilt stdio CLI. Historical Inspector 2.5.0 behavior is retained only as historical evidence, not the current tested pin.
 
 ## TLS advisory correction and full-lock gate — 2026-10-22
